@@ -1,0 +1,1 @@
+ZonePaint save reader - GPL-3.0-or-later, without warranty. External requirements: CPython 3.13 x64 and https://pypi.org/project/pyooz/0.0.8/
