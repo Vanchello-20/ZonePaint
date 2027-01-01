@@ -1,0 +1,19 @@
+﻿ZonePaint Core 27.0 | Steam Windows x64
+RU
+Закройте игру. Сохраните копию %LOCALAPPDATA%\Stalker2\Saved\ZonePaint-choices.txt, если файл существует. Отключите старые версии ZonePaint 25.x и 26.x в Vortex. Установите совместимый UE4SS с UEHelpers и Python 3.13 x64 с pip по умолчанию для текущего пользователя. Обязательно выполните команды PowerShell ниже. Не используйте --user.
+EN
+Close the game. Back up %LOCALAPPDATA%\Stalker2\Saved\ZonePaint-choices.txt if present. Disable ZonePaint 25.x and 26.x in Vortex. Install compatible UE4SS with UEHelpers and Python 3.13 x64 with pip at the default current-user location. Run the required PowerShell commands below. Do not use --user.
+
+https://www.nexusmods.com/stalker2heartofchornobyl/mods/3096?tab=files
+https://www.python.org/downloads/release/python-31312/
+https://pypi.org/project/pyooz/0.0.8/
+
+$p = "$env:LOCALAPPDATA\Programs\Python\Python313\python.exe"
+if (!(Test-Path $p)) { $p = "$env:ProgramFiles\Python313\python.exe" }
+& $p -I -m pip install --only-binary=:all: pyooz==0.0.8
+& $p -I -c "import ooz; print('ZonePaint OK')"
+
+RU
+После ZonePaint OK установите Core через Vortex, включите ZonePaint в UE4SS Load Order и добавьте отдельным модом Original Collection или другой пакет. Нажмите Deploy Mods. Полностью перезапускайте игру после изменения пакетов. Ядро не содержит расцветок. Проверка в %LOCALAPPDATA%\Stalker2\Saved\ZonePaint-packs.log. Без пакетов Total 0, с одной оригинальной коллекцией 216. Экипируйте оружие, сохранитесь, у техника выберите Улучшения → Расцветки → Нанести. После перестановки оружия снова сохранитесь.
+EN
+After ZonePaint OK, install Core with Vortex. Enable ZonePaint in UE4SS Load Order. Install Original Collection or another skin pack separately. Deploy Mods. Fully restart after pack changes. Core contains no skins. Check %LOCALAPPDATA%\Stalker2\Saved\ZonePaint-packs.log for 0 with no packs or 216 with Original Collection alone. Equip a weapon, save, then use Upgrades → Weapon Skins → Apply at a technician. Save after moving weapons between slots.
