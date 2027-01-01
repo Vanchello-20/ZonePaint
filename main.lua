@@ -108,7 +108,141 @@ local styles={
 }
 styles.Gun_SkifGun_HG=styles.GunPM_HG
 local function variant(s,on)return s[1]..s[on=="fang" and 3 or 2]end
-local function titleFor(s,on)return on=="fang" and s[5] or on and s[4] or "Заводская" end
+local lang={ru=false}
+local function readLanguage()
+ local tag=try(function()
+  local lib=StaticFindObject("/Script/Engine.Default__KismetInternationalizationLibrary")
+  if not valid(lib) then return end
+  local value=lib:GetCurrentLanguage()
+  return type(value)=="string" and value or value:ToString()
+ end)
+ local code=(tag or ""):lower():match("^([a-z]+)")
+ lang.ru=code=="ru"
+ if lang.tag~=tag or not lang.logged then
+  log("Text language "..(tag or "unavailable").." / ZonePaint "..(lang.ru and "ru" or "en"))
+  lang.logged=true;lang.tag=tag
+ end
+end
+local function tr(ru,en) return lang.ru and ru or en end
+local function heading(open)
+ return tr("РАСЦВЕТКИ                         ","WEAPON SKINS                    ")..(open and "–" or "+")
+end
+local english={
+ ["ZP001"]={"Scarlet Crest","Golden Seam"},
+ ["ZP002"]={"Midnight Filigree","Amber Tiger"},
+ ["ZP003"]={"Heat Stripe","Pink Pulse"},
+ ["ZP004"]={"Amethyst Scales","Honeycomb"},
+ ["ZP005"]={"Eclipse","Grinning Fang"},
+ ["ZP006"]={"Star Beast","Spectrum Shift"},
+ ["ZP007"]={"Night Run","Sun Trail"},
+ ["ZP008"]={"Siren","Police Line"},
+ ["ZP009"]={"Desert Scales","Cat's Orbit"},
+ ["ZP010"]={"Royal Flush","Turquoise Relic"},
+ ["ZP011"]={"White Vector","Cat Carnival"},
+ ["ZP012"]={"Urban Neon","Golden Mirage"},
+ ["ZP013"]={"Fiery Howl","Level Two"},
+ ["ZP014"]={"Regalia","Golden Autumn"},
+ ["ZP015"]={"Tokyo Pulse","After the Flash"},
+ ["ZP016"]={"Golden Wasp","Acid Wear"},
+ ["ZP017"]={"Carved Wood","Red Slope"},
+ ["ZP018"]={"Crimson Eyes","Bamboo Grove"},
+ ["ZP019"]={"Athena's Wing","River Temple"},
+ ["ZP020"]={"Copper Crown","Aquamarine"},
+ ["ZP021"]={"Sunset Signal","Polar Rift"},
+ ["ZP022"]={"Purple Abyss","Sky Shards"},
+ ["ZP023"]={"Salamander","Guardian"},
+ ["ZP024"]={"Golden Wing","Sea Predator"},
+ ["ZP025"]={"Lapis Lazuli","Scarlet Dragon"},
+ ["ZP026"]={"Copper Patina","Ivory"},
+ ["ZP027"]={"Copper Kraken","Sugar Wasteland"},
+ ["ZP028"]={"Predator Wave","Midnight Depths"},
+ ["ZP029"]={"Violet Haze","Forest Ice"},
+ ["ZP030"]={"Golden Dawn","Crimson Dusk"},
+ ["ZP031"]={"Line of Fire","High Voltage"},
+ ["ZP032"]={"Spectrum","Signal"},
+ ["ZP033"]={"High Tide","Red Ridge"},
+ ["ZP034"]={"Acid Trail","Inferno"},
+ ["ZP035"]={"Red Trail","Emerald"},
+ ["ZP036"]={"Dune","Northern Lights"},
+ ["ZP037"]={"Amber Sting","Ridge Fire"},
+ ["ZP038"]={"Smelter","Hornet"},
+ ["ZP039"]={"Showcase","Dust"},
+ ["ZP040"]={"Fairy Tale","Orange"},
+ ["ZP041"]={"Frost","Ghost"},
+ ["ZP042"]={"Cherry Copper","Yellow Sign"},
+ ["ZP043"]={"Scarlet Dragon","Cosmos"},
+ ["ZP044"]={"Prism","Red Copper"},
+ ["ZP045"]={"Ribbon","Formula"},
+ ["ZP046"]={"Engraving","Neon Night"},
+ ["ZP047"]={"Polarity","Sandstone"},
+ ["ZP048"]={"Azure","Coral Garden"},
+ ["ZP049"]={"Stained Glass","Vermilion"},
+ ["ZP050"]={"Golden Raven","Pop Art"},
+ ["ZP051"]={"Ashen Seal","Orange Joint"},
+ ["ZP052"]={"Eclipse","Grinning Fang"},
+ ["ZP053"]={"Phosphor Dusk","Bone Fang"},
+ ["ZP054"]={"Green Surge","Blued Steel"},
+ ["ZP055"]={"Green Surf","Glowing Seam"},
+ ["ZP056"]={"Acid Wave","Street Smile"},
+ ["ZP057"]={"Amber Alloy","Fiery Crest"},
+ ["ZP058"]={"Mint Current","Hazard Mark"},
+ ["ZP059"]={"Bronze Serpent","Prism"},
+ ["ZP060"]={"White Archive","Misty Orbit"},
+ ["ZP061"]={"Mosaic Fangs","Blue Spider Lily"},
+ ["ZP062"]={"Green Fire","Kaleidoscope"},
+ ["ZP063"]={"Embers","Confetti"},
+ ["ZP064"]={"Red Demon","Sun Disc"},
+ ["ZP065"]={"Telemetry","Golden Filigree"},
+ ["ZP066"]={"Blackened Gold","Route 25"},
+ ["ZP067"]={"Olive","Constellation"},
+ ["ZP068"]={"Vanguard","Sunset"},
+ ["ZP069"]={"Red Sector","Yellow Outline"},
+ ["ZP070"]={"Impulse","Blue Ice"},
+ ["ZP071"]={"Jaws","Ochre"},
+ ["ZP072"]={"Ruby","Twilight"},
+ ["ZP073"]={"Fusion","Glacier"},
+ ["ZP074"]={"Wild Lotus","Frost Edge"},
+ ["ZP075"]={"Carved Gold","Platinum"},
+ ["ZP076"]={"Chimera","Tangerine"},
+ ["ZP077"]={"Zone Exhibition","Crane Flight"},
+ ["ZP078"]={"Depths","Smoldering Ember"},
+ ["ZP079"]={"Malachite","Orange Alloy"},
+ ["ZP080"]={"Brocade","Pink Ceramic"},
+ ["ZP081"]={"Pale Ash","Antique Dealer"},
+ ["ZP082"]={"Magma","Black Check"},
+ ["ZP083"]={"Carnival","Autumn Hunt"},
+ ["ZP084"]={"Brass","Asphalt"},
+ ["ZP085"]={"Turquoise","Scarlet Porcelain"},
+ ["ZP086"]={"Night Watch","Toxic Fog"},
+ ["ZP087"]={"Cobalt","Garnet"},
+ ["ZP088"]={"Ranger","Fine Line"},
+ ["ZP089"]={"Snarl","Polar Light"},
+ ["ZP090"]={"Swamp Shadow","Green Serpent"},
+ ["ZP091"]={"Thunderstorm","Volt"},
+ ["ZP092"]={"Blossom","Pulsar"},
+ ["ZP093"]={"Malachite","Tiger"},
+ ["ZP094"]={"Yellow Arrow","Danger Zone"},
+ ["ZP095"]={"Amethyst","Bronze Age"},
+ ["ZP096"]={"Nugget","Cherry"},
+ ["ZP097"]={"Terracotta","Gasoline"},
+ ["ZP098"]={"Sapphire","Fuchsia"},
+ ["ZP099"]={"Firestorm","Fracture"},
+ ["ZP100"]={"Ochre","Pulse"},
+ ["ZP101"]={"Electric Wave","Lavender"},
+ ["ZP102"]={"Watermelon","Engraving"},
+ ["ZP103"]={"Sand Gold","Caramel"},
+ ["ZP104"]={"Moon Ripple","Cobalt Porcelain"},
+ ["ZP105"]={"Dusk","Comet"},
+ ["ZP106"]={"Red Line","Stained Glass"},
+ ["ZP107"]={"Old Engraving","Azure Coast"},
+ ["ZP108"]={"Pharaoh","Emerald Court"},
+}
+local function titleFor(s,on)
+ if not on then return tr("Заводская","Factory") end
+ local pair=english[s[1]]
+ if not lang.ru and pair then return pair[on=="fang" and 2 or 1] end
+ return on=="fang" and s[5] or s[4]
+end
 local function iconPath(s,big)
  if s.icons then return s.icons[big and 2 or 1] end
  local n="T_inv_w_"..s[7].."_body"..(big and "_upgrade" or "")
@@ -357,6 +491,9 @@ local function clearTech()
 end
 local earlyTitles={["Сайга Д-12"]="GunD12_SG",["САЙГА Д-12"]="GunD12_SG",["«Сайга Д-12»"]="GunD12_SG",["«САЙГА Д-12»"]="GunD12_SG",["SAIGA D-12"]="GunD12_SG",["Сайга Д-12 (Saiga D-12)"]="GunD12_SG",["S12K"]="GunD12_SG",["Saiga D-12 Shotgun"]="GunD12_SG",["Saiga D-12"]="GunD12_SG",["Kora-1911"]="GunKora_HG",["KORA-1911"]="GunKora_HG",["UDP Compact"]="GunUDP_HG",["UDP COMPACT"]="GunUDP_HG",["M10 Gordon"]="GunM10_HG",["M10 GORDON"]="GunM10_HG",["«Букет С-2»"]="GunBucket_PP",["«БУКЕТ С-2»"]="GunBucket_PP",["Букет С-2"]="GunBucket_PP",["БУКЕТ С-2"]="GunBucket_PP",["Buket S-2"]="GunBucket_PP",["BUKET S-2"]="GunBucket_PP",["Bucket S-2"]="GunBucket_PP",["BUCKET S-2"]="GunBucket_PP",["«Фора-230»"]="GunFora230_PP",["«ФОРА-230»"]="GunFora230_PP",["Фора-230"]="GunFora230_PP",["ФОРА-230"]="GunFora230_PP",["Fora-230"]="GunFora230_PP",["FORA-230"]="GunFora230_PP",["АКМ-74У"]="GunAKU_PP",["AKM-74U"]="GunAKU_PP",["AKS-74U"]="GunAKU_PP",["AR416"]="GunM16_ST",["GP37"]="GunG37_ST",["«Фора-221»"]="GunFora_ST",["«ФОРА-221»"]="GunFora_ST",["Фора-221"]="GunFora_ST",["ФОРА-221"]="GunFora_ST",["Fora-221"]="GunFora_ST",["FORA-221"]="GunFora_ST",["АКМ-74С"]="GunAK74_ST",["AKM-74S"]="GunAK74_ST",["AKM-74C"]="GunAK74_ST",["Обрез"]="GunObrez_SG",["ОБРЕЗ"]="GunObrez_SG",["Boomstick"]="GunObrez_SG",["BOOMSTICK"]="GunObrez_SG",["ТОЗ-34"]="GunTOZ_SG",["TOZ-34"]="GunTOZ_SG",["Трёхлинейка"]="GunThreeLine_SP",["ТРЁХЛИНЕЙКА"]="GunThreeLine_SP",["Three-Line Rifle"]="GunThreeLine_SP",["THREE-LINE RIFLE"]="GunThreeLine_SP",["Three-line"]="GunThreeLine_SP",["THREE-LINE"]="GunThreeLine_SP",["Трехлинейка"]="GunThreeLine_SP",["ТРЕХЛИНЕЙКА"]="GunThreeLine_SP",["ПТМ «Монолит»"]="Gun_PistolMonolith_HG",["ПТМ «МОНОЛИТ»"]="Gun_PistolMonolith_HG",["ПТМ «Монолит"]="Gun_PistolMonolith_HG",["ПТМ «МОНОЛИТ"]="Gun_PistolMonolith_HG",["PTM Monolith"]="Gun_PistolMonolith_HG",["PTM MONOLITH"]="Gun_PistolMonolith_HG",["Viper «Монолит»"]="Gun_SMGMonolith_SMG",["VIPER «МОНОЛИТ»"]="Gun_SMGMonolith_SMG",["Viper «Монолит"]="Gun_SMGMonolith_SMG",["VIPER «МОНОЛИТ"]="Gun_SMGMonolith_SMG",["Viper Monolith"]="Gun_SMGMonolith_SMG",["VIPER MONOLITH"]="Gun_SMGMonolith_SMG",["«Плевалка»"]="Gun_Spitter_SMG",["«ПЛЕВАЛКА»"]="Gun_Spitter_SMG",["Плевалка"]="Gun_Spitter_SMG",["ПЛЕВАЛКА"]="Gun_Spitter_SMG",["Spitter"]="Gun_Spitter_SMG",["SPITTER"]="Gun_Spitter_SMG",["AR416 «Монолит»"]="Gun_RifleMonolith_AR",["AR416 «МОНОЛИТ»"]="Gun_RifleMonolith_AR",["AR416 «Монолит"]="Gun_RifleMonolith_AR",["AR416 «МОНОЛИТ"]="Gun_RifleMonolith_AR",["AR416 Monolith"]="Gun_RifleMonolith_AR",["AR416 MONOLITH"]="Gun_RifleMonolith_AR",["AR416 неизвестного сталкера"]="Gun_Unknown_AR",["AR416 НЕИЗВЕСТНОГО СТАЛКЕРА"]="Gun_Unknown_AR",["Unknown Stalker's AR416"]="Gun_Unknown_AR",["UNKNOWN STALKER'S AR416"]="Gun_Unknown_AR",["«Утопленник»"]="Gun_Drowned_AR",["«УТОПЛЕННИК»"]="Gun_Drowned_AR",["Утопленник"]="Gun_Drowned_AR",["УТОПЛЕННИК"]="Gun_Drowned_AR",["Drowned"]="Gun_Drowned_AR",["DROWNED"]="Gun_Drowned_AR",["АКМ-74С Гриши Валенка"]="Gun_Lummox_AR",["АКМ-74С ГРИШИ ВАЛЕНКА"]="Gun_Lummox_AR",["Grisha's AKM-74S"]="Gun_Lummox_AR",["GRISHA'S AKM-74S"]="Gun_Lummox_AR"}
 local names23={["Kora-1911"]={"GunKora_HG"},["KORA-1911"]={"GunKora_HG"},["RHINO"]={"GunRhino_HG"},["Rhino"]={"GunRhino_HG"},["UDP COMPACT"]={"GunUDP_HG"},["UDP Compact"]={"GunUDP_HG"},["АПБС"]={"GunAPB_HG"},["ПТМ"]={"GunPM_HG","Gun_Star_HG"},["INTEGRAL-A"]={"GunIntegral_PP"},["Integral-A"]={"GunIntegral_PP"},["M10 Gordon"]={"GunM10_HG"},["M10 GORDON"]={"GunM10_HG"},["VIPER-5"]={"GunViper_PP"},["Viper-5"]={"GunViper_PP"},["Букет С-2"]={"GunBucket_PP"},["БУКЕТ С-2"]={"GunBucket_PP"},["«Букет С-2»"]={"GunBucket_PP"},["«БУКЕТ С-2»"]={"GunBucket_PP"},["«Зубр-19»"]={"GunZubr_PP"},["«ЗУБР-19»"]={"GunZubr_PP"},["Зубр-19"]={"GunZubr_PP"},["ЗУБР-19"]={"GunZubr_PP"},["«Фора-230»"]={"GunFora230_PP"},["«ФОРА-230»"]={"GunFora230_PP"},["Фора-230"]={"GunFora230_PP"},["ФОРА-230"]={"GunFora230_PP"},["АКМ-74У"]={"GunAKU_PP"},["AR416"]={"GunM16_ST"},["AREV"]={"GunArev_ST"},["ARev"]={"GunArev_ST"},["GP37"]={"GunG37_ST"},["Kharod"]={"GunKharod_ST"},["KHAROD"]={"GunKharod_ST"},["ГРОМ С-14"]={"GunGrim_ST"},["Гром С-14"]={"GunGrim_ST"},["«ГРОМ С-14»"]={"GunGrim_ST"},["«Гром С-14»"]={"GunGrim_ST"},["«Днипро»"]={"GunDnipro_ST"},["«ДНИПРО»"]={"GunDnipro_ST"},["Днипро"]={"GunDnipro_ST"},["ДНИПРО"]={"GunDnipro_ST"},["Фора-221"]={"GunFora_ST"},["ФОРА-221"]={"GunFora_ST"},["«Фора-221»"]={"GunFora_ST"},["«ФОРА-221»"]={"GunFora_ST"},["АКМ-74С"]={"GunAK74_ST","GunAK74_Korshunov_ST","GunAK74_Strelok_ST"},["СА Лавина"]={"GunLavina_ST"},["СА ЛАВИНА"]={"GunLavina_ST"},["СА «ЛАВИНА"]={"GunLavina_ST"},["СА «Лавина"]={"GunLavina_ST"},["СА «Лавина»"]={"GunLavina_ST"},["СА «ЛАВИНА»"]={"GunLavina_ST"},["СВ Винтарь"]={"GunGvintar_ST"},["СВ ВИНТАРЬ"]={"GunGvintar_ST"},["СВ «ВИНТАРЬ"]={"GunGvintar_ST"},["СВ «Винтарь"]={"GunGvintar_ST"},["СВ «ВИНТАРЬ»"]={"GunGvintar_ST"},["СВ «Винтарь»"]={"GunGvintar_ST"},["M860 Cracker"]={"GunM860_SG"},["M860 CRACKER"]={"GunM860_SG"},["RAM-2"]={"GunRam2_SG"},["Ram-2"]={"GunRam2_SG"},["SPSA-14"]={"GunSPSA_SG"},["«Сайга Д-12»"]={"GunD12_SG"},["«САЙГА Д-12»"]={"GunD12_SG"},["Сайга Д-12"]={"GunD12_SG"},["САЙГА Д-12"]={"GunD12_SG"},["ОБРЕЗ"]={"GunObrez_SG"},["Обрез"]={"GunObrez_SG"},["ТОЗ-34"]={"GunTOZ_SG"},["GP3A"]={"GunGP3A_DMR"},["M701 Super"]={"GunM701_SP"},["M701 SUPER"]={"GunM701_SP"},["Mark I EMR"]={"GunMark_SP"},["MARK I EMR"]={"GunMark_SP"},["Гаусс-пушка"]={"GunGauss_SP"},["ГАУСС-ПУШКА"]={"GunGauss_SP"},["СВДМ-2"]={"GunSVDM_SP"},["СВУ-МК С-3"]={"GunSVU_SP"},["СКП"]={"GunSKP_DMR"},["Трёхлинейка"]={"GunMosina_SP","GunThreeLine_SP"},["ТРЁХЛИНЕЙКА"]={"GunMosina_SP","GunThreeLine_SP"},["ТРЕХЛИНЕЙКА"]={"GunMosina_SP","GunThreeLine_SP"},["Трехлинейка"]={"GunMosina_SP","GunThreeLine_SP"},["РПМ-74"]={"GunPKP_MG"},["РПО-44"]={"GunRPD_MG"},["РПГ-7у"]={"GunRpg7_GL"},["РПГ-7У"]={"GunRpg7_GL"},["Model Compact-Special"]={"Gun_ModelCompact_HG"},["MODEL COMPACT-SPECIAL"]={"Gun_ModelCompact_HG"},["Model Competitor"]={"Gun_ModelSpecial_HG"},["MODEL COMPETITOR"]={"Gun_ModelSpecial_HG"},["Night Stalker"]={"GunNightStalker_HG"},["NIGHT STALKER"]={"GunNightStalker_HG"},["ГАМБИТ"]={"Gun_Krivenko_HG"},["Гамбит"]={"Gun_Krivenko_HG"},["«ГАМБИТ»"]={"Gun_Krivenko_HG"},["«Гамбит»"]={"Gun_Krivenko_HG"},["«ГАНГСТЕР»"]={"Gun_GStreet_HG"},["«Гангстер»"]={"Gun_GStreet_HG"},["ГАНГСТЕР"]={"Gun_GStreet_HG"},["Гангстер"]={"Gun_GStreet_HG"},["«Лабиринт IV»"]={"Gun_ProjectY_HG"},["«ЛАБИРИНТ IV»"]={"Gun_ProjectY_HG"},["ЛАБИРИНТ IV"]={"Gun_ProjectY_HG"},["Лабиринт IV"]={"Gun_ProjectY_HG"},["«НАСТАВНИК»"]={"Gun_Encourage_HG"},["«Наставник»"]={"Gun_Encourage_HG"},["Наставник"]={"Gun_Encourage_HG"},["НАСТАВНИК"]={"Gun_Encourage_HG"},["ТИХАРЬ"]={"Gun_Sbanger_HG"},["Тихарь"]={"Gun_Sbanger_HG"},["«ТИХАРЬ»"]={"Gun_Sbanger_HG"},["«Тихарь»"]={"Gun_Sbanger_HG"},["Ложная слепота"]={"Gun_Deadeye_HG"},["ЛОЖНАЯ СЛЕПОТА"]={"Gun_Deadeye_HG"},["ПТМ МОНОЛИТ"]={"Gun_PistolMonolith_HG"},["ПТМ Монолит"]={"Gun_PistolMonolith_HG"},["ПТМ «МОНОЛИТ»"]={"Gun_PistolMonolith_HG"},["ПТМ «Монолит»"]={"Gun_PistolMonolith_HG"},["ПТМ «МОНОЛИТ"]={"Gun_PistolMonolith_HG"},["ПТМ «Монолит"]={"Gun_PistolMonolith_HG"},["Пистолет Скифа"]={"Gun_SkifGun_HG"},["ПИСТОЛЕТ СКИФА"]={"Gun_SkifGun_HG"},["VIPER «МОНОЛИТ»"]={"Gun_SMGMonolith_SMG"},["Viper «Монолит»"]={"Gun_SMGMonolith_SMG"},["VIPER «МОНОЛИТ"]={"Gun_SMGMonolith_SMG"},["Viper «Монолит"]={"Gun_SMGMonolith_SMG"},["VIPER МОНОЛИТ"]={"Gun_SMGMonolith_SMG"},["Viper Монолит"]={"Gun_SMGMonolith_SMG"},["Крысобой"]={"Gun_RatKiller_SMG"},["КРЫСОБОЙ"]={"Gun_RatKiller_SMG"},["«КРЫСОБОЙ»"]={"Gun_RatKiller_SMG"},["«Крысобой»"]={"Gun_RatKiller_SMG"},["«Плевалка»"]={"Gun_Spitter_SMG"},["«ПЛЕВАЛКА»"]={"Gun_Spitter_SMG"},["ПЛЕВАЛКА"]={"Gun_Spitter_SMG"},["Плевалка"]={"Gun_Spitter_SMG"},["«РИМАН»"]={"Gun_Logarithm_SMG"},["«Риман»"]={"Gun_Logarithm_SMG"},["РИМАН"]={"Gun_Logarithm_SMG"},["Риман"]={"Gun_Logarithm_SMG"},["СКОРОСТРЕЛ"]={"Gun_Spitfire_SMG"},["Скорострел"]={"Gun_Spitfire_SMG"},["«Скорострел»"]={"Gun_Spitfire_SMG"},["«СКОРОСТРЕЛ»"]={"Gun_Spitfire_SMG"},["«Спецназ»"]={"Gun_Silence_SMG"},["«СПЕЦНАЗ»"]={"Gun_Silence_SMG"},["СПЕЦНАЗ"]={"Gun_Silence_SMG"},["Спецназ"]={"Gun_Silence_SMG"},["Шах и мат"]={"Gun_Shakh_SMG"},["ШАХ И МАТ"]={"Gun_Shakh_SMG"},["«ШАХ И МАТ»"]={"Gun_Shakh_SMG"},["«Шах и мат»"]={"Gun_Shakh_SMG"},["AR416 «Монолит»"]={"Gun_RifleMonolith_AR"},["AR416 «МОНОЛИТ»"]={"Gun_RifleMonolith_AR"},["AR416 МОНОЛИТ"]={"Gun_RifleMonolith_AR"},["AR416 Монолит"]={"Gun_RifleMonolith_AR"},["AR416 «Монолит"]={"Gun_RifleMonolith_AR"},["AR416 «МОНОЛИТ"]={"Gun_RifleMonolith_AR"},["AR416 неизвестного сталкера"]={"Gun_Unknown_AR"},["AR416 НЕИЗВЕСТНОГО СТАЛКЕРА"]={"Gun_Unknown_AR"},["GP37V2"]={"GunG37V2_ST"},["Jagerblick"]={"GunArevPrecise_AR"},["JAGERBLICK"]={"GunArevPrecise_AR"},["SOFMOD"]={"Gun_SOFMOD_AR"},["Ветеран"]={"Gun_Veteran_AR"},["ВЕТЕРАН"]={"Gun_Veteran_AR"},["«ВЕТЕРАН»"]={"Gun_Veteran_AR"},["«Ветеран»"]={"Gun_Veteran_AR"},["Гром-С15"]={"Gun_S15_AR"},["ГРОМ-С15"]={"Gun_S15_AR"},["«ГРОМ-С15»"]={"Gun_S15_AR"},["«Гром-С15»"]={"Gun_S15_AR"},["«Колыбельная»"]={"Gun_Novator_AR"},["«КОЛЫБЕЛЬНАЯ»"]={"Gun_Novator_AR"},["КОЛЫБЕЛЬНАЯ"]={"Gun_Novator_AR"},["Колыбельная"]={"Gun_Novator_AR"},["«Комбатант»"]={"Gun_Combatant_AR"},["«КОМБАТАНТ»"]={"Gun_Combatant_AR"},["КОМБАТАНТ"]={"Gun_Combatant_AR"},["Комбатант"]={"Gun_Combatant_AR"},["Наемник"]={"Gun_Merc_AR"},["Наёмник"]={"Gun_Merc_AR"},["НАЕМНИК"]={"Gun_Merc_AR"},["НАЁМНИК"]={"Gun_Merc_AR"},["«НАЁМНИК»"]={"Gun_Merc_AR"},["«Наёмник»"]={"Gun_Merc_AR"},["«Наемник»"]={"Gun_Merc_AR"},["«НАЕМНИК»"]={"Gun_Merc_AR"},["Попадос"]={"Gun_Sharpshooter_AR"},["ПОПАДОС"]={"Gun_Sharpshooter_AR"},["«ПОПАДОС»"]={"Gun_Sharpshooter_AR"},["«Попадос»"]={"Gun_Sharpshooter_AR"},["Решала"]={"Gun_Decider_AR"},["РЕШАЛА"]={"Gun_Decider_AR"},["«РЕШАЛА»"]={"Gun_Decider_AR"},["«Решала»"]={"Gun_Decider_AR"},["«Сотник»"]={"Gun_Sotnyk_AR"},["«СОТНИК»"]={"Gun_Sotnyk_AR"},["СОТНИК"]={"Gun_Sotnyk_AR"},["Сотник"]={"Gun_Sotnyk_AR"},["«ТРОФЕЙ»"]={"Gun_Trophy_AR"},["«Трофей»"]={"Gun_Trophy_AR"},["ТРОФЕЙ"]={"Gun_Trophy_AR"},["Трофей"]={"Gun_Trophy_AR"},["«Утопленник»"]={"Gun_Drowned_AR"},["«УТОПЛЕННИК»"]={"Gun_Drowned_AR"},["УТОПЛЕННИК"]={"Gun_Drowned_AR"},["Утопленник"]={"Gun_Drowned_AR"},["АКМ-74С ГРИШИ ВАЛЕНКА"]={"Gun_Lummox_AR"},["АКМ-74С Гриши Валенка"]={"Gun_Lummox_AR"},["СА-У «Габион»"]={"Gun_Gabion_AR"},["СА-У «ГАБИОН»"]={"Gun_Gabion_AR"},["СА-У «Габион"]={"Gun_Gabion_AR"},["СА-У «ГАБИОН"]={"Gun_Gabion_AR"},["СА-У ГАБИОН"]={"Gun_Gabion_AR"},["СА-У Габион"]={"Gun_Gabion_AR"},["M860 «МОНОЛИТ»"]={"Gun_ShotgunMonolith_SG"},["M860 «Монолит»"]={"Gun_ShotgunMonolith_SG"},["M860 «МОНОЛИТ"]={"Gun_ShotgunMonolith_SG"},["M860 «Монолит"]={"Gun_ShotgunMonolith_SG"},["M860 МОНОЛИТ"]={"Gun_ShotgunMonolith_SG"},["M860 Монолит"]={"Gun_ShotgunMonolith_SG"},["МАРГАЧ Д-12МТ"]={"Gun_Margach_SG"},["Маргач Д-12МТ"]={"Gun_Margach_SG"},["«Маргач Д-12МТ»"]={"Gun_Margach_SG"},["«МАРГАЧ Д-12МТ»"]={"Gun_Margach_SG"},["«Рельс»"]={"Gun_Rail_SG"},["«РЕЛЬС»"]={"Gun_Rail_SG"},["РЕЛЬС"]={"Gun_Rail_SG"},["Рельс"]={"Gun_Rail_SG"},["«Техасец»"]={"Gun_Texas_SG"},["«ТЕХАСЕЦ»"]={"Gun_Texas_SG"},["ТЕХАСЕЦ"]={"Gun_Texas_SG"},["Техасец"]={"Gun_Texas_SG"},["«Хищник»"]={"Gun_Predator_SG"},["«ХИЩНИК»"]={"Gun_Predator_SG"},["ХИЩНИК"]={"Gun_Predator_SG"},["Хищник"]={"Gun_Predator_SG"},["Кувалда"]={"Gun_Sledgehammer_SG"},["КУВАЛДА"]={"Gun_Sledgehammer_SG"},["Драгунка» Гонты"]={"GunGonta_SP"},["ДРАГУНКА» ГОНТЫ"]={"GunGonta_SP"},["Драгунка Гонты"]={"GunGonta_SP"},["ДРАГУНКА ГОНТЫ"]={"GunGonta_SP"},["«ДРАГУНКА» ГОНТЫ"]={"GunGonta_SP"},["«Драгунка» Гонты"]={"GunGonta_SP"},["«Зверолов»"]={"Gun_Zvirolov_SR"},["«ЗВЕРОЛОВ»"]={"Gun_Zvirolov_SR"},["ЗВЕРОЛОВ"]={"Gun_Zvirolov_SR"},["Зверолов"]={"Gun_Zvirolov_SR"},["КАВАЛЕРИСТ"]={"Gun_Cavalier_SR"},["Кавалерист"]={"Gun_Cavalier_SR"},["«КАВАЛЕРИСТ»"]={"Gun_Cavalier_SR"},["«Кавалерист»"]={"Gun_Cavalier_SR"},["«НАПАРНИК»"]={"Gun_Partner_SR"},["«Напарник»"]={"Gun_Partner_SR"},["НАПАРНИК"]={"Gun_Partner_SR"},["Напарник"]={"Gun_Partner_SR"},["«ПЛЕТКА»"]={"Gun_Whip_SR"},["«Плётка»"]={"Gun_Whip_SR"},["«ПЛЁТКА»"]={"Gun_Whip_SR"},["«Плетка»"]={"Gun_Whip_SR"},["Плетка"]={"Gun_Whip_SR"},["ПЛЕТКА"]={"Gun_Whip_SR"},["ПЛЁТКА"]={"Gun_Whip_SR"},["Плётка"]={"Gun_Whip_SR"},["РЫСЬ"]={"Gun_Lynx_SR"},["Рысь"]={"Gun_Lynx_SR"},["«РЫСЬ»"]={"Gun_Lynx_SR"},["«Рысь»"]={"Gun_Lynx_SR"},["ЭМ-1"]={"GunGauss_Scar_SP","Gun_EM1_SR"},["Обещание"]={"Gun_Redemption_MG"},["ОБЕЩАНИЕ"]={"Gun_Redemption_MG"},["«ОБЕЩАНИЕ»"]={"Gun_Redemption_MG"},["«Обещание»"]={"Gun_Redemption_MG"},["Обжора"]={"Gun_Tank_MG"},["ОБЖОРА"]={"Gun_Tank_MG"},["«ОБЖОРА»"]={"Gun_Tank_MG"},["«Обжора»"]={"Gun_Tank_MG"},["«Рой»"]={"Gun_FDensity_MG"},["«РОЙ»"]={"Gun_FDensity_MG"},["РОЙ"]={"Gun_FDensity_MG"},["Рой"]={"Gun_FDensity_MG"},["ЗВЕРЬ"]={"GunPKP_Korshunov_MG"},["Зверь"]={"GunPKP_Korshunov_MG"},["Leichtfuchs"]={"GunArevLight_AR"},["LEICHTFUCHS"]={"GunArevLight_AR"},["WARSZAWA"]={"GunWarszawa_AR"},["Warszawa"]={"GunWarszawa_AR"},["АКМ-9Б"]={"GunAK9_ST"},["Автомат неизвестного"]={"GunDniproDuty_ST"},["АВТОМАТ НЕИЗВЕСТНОГО"]={"GunDniproDuty_ST"},["Благодарность Свободы"]={"GunKharodFreedom_ST"},["БЛАГОДАРНОСТЬ СВОБОДЫ"]={"GunKharodFreedom_ST"},["CLAPPER"]={"GunClapper_SG"},["Clapper"]={"GunClapper_SG"},["НАРЕЗНЯК"]={"GunSPSA_Sniper_SG"},["Нарезняк"]={"GunSPSA_Sniper_SG"},["«НАРЕЗНЯК»"]={"GunSPSA_Sniper_SG"},["«Нарезняк»"]={"GunSPSA_Sniper_SG"},["«Страж»"]={"GunDefender_SG"},["«СТРАЖ»"]={"GunDefender_SG"},["СТРАЖ"]={"GunDefender_SG"},["Страж"]={"GunDefender_SG"},["Luftgarde"]={"GunFallschirmjager_DMR"},["LUFTGARDE"]={"GunFallschirmjager_DMR"},["Максимум"]={"GunSVU_CQB_SP"},["МАКСИМУМ"]={"GunSVU_CQB_SP"},["«Максимум»"]={"GunSVU_CQB_SP"},["«МАКСИМУМ»"]={"GunSVU_CQB_SP"},["МРИЯ"]={"GunHSG72_DMR"},["Мрия"]={"GunHSG72_DMR"},["«МРИЯ»"]={"GunHSG72_DMR"},["«Мрия»"]={"GunHSG72_DMR"},["Справедливость"]={"GunTundra_DMR"},["СПРАВЕДЛИВОСТЬ"]={"GunTundra_DMR"},["«СПРАВЕДЛИВОСТЬ»"]={"GunTundra_DMR"},["«Справедливость»"]={"GunTundra_DMR"}}
+for alias,kind in pairs({["PTM"]="GunPM_HG",["Skif's Pistol"]="Gun_SkifGun_HG",["Skif’s Pistol"]="Gun_SkifGun_HG",["Shah's Mate"]="Gun_Shakh_SMG",["Shah’s Mate"]="Gun_Shakh_SMG"}) do
+ names23[alias]={kind};names23[alias:upper()]={kind}
+end
 local function identify23(m,title,default)
  local options=names23[title] or {}
  local equipped=getfile("inventory.txt")
@@ -418,7 +555,7 @@ local function buildUI(c)
    local n=v:GetFName():ToString()
    local own=n:match("^CanvasPanel_") and try(function()
     local h=v:GetChildAt(2):GetText():ToString()
-    return h=="РАСЦВЕТКИ                         +" or h=="РАСЦВЕТКИ                         –"
+    return h=="WEAPON SKINS                    +" or h=="WEAPON SKINS                    –" or h=="РАСЦВЕТКИ                         +" or h=="РАСЦВЕТКИ                         –"
    end)
    if own then v:RemoveFromParent() end
   end
@@ -476,15 +613,14 @@ local function buildUI(c)
  u.item=label(60,0.56,grey)
  u.a=label(100,0.64,chalk)
  u.f=label(176,0.64,chalk)
- u.f:SetText(FText("    Зубоскал"))
+
  u.b=label(138,0.64,chalk)
  u.result=label(211,0.56,amber)
  u.apply=label(265,0.65,chalk)
  u.cancel=label(265,0.65,chalk)
  u.apply.Slot:SetPosition({X=52,Y=265})
  u.cancel.Slot:SetPosition({X=234,Y=265})
- u.apply:SetText(FText("НАНЕСТИ"))
- u.cancel:SetText(FText("ЗАКРЫТЬ"))
+
  u.rule=bar(12,245,355,1,{R=0.23,G=0.19,B=0.14,A=0.75})
  u.marker=bar(9,96,4,35,amber)
  u.more={u.bg,u.rule,u.marker,u.item,u.a,u.b,u.apply,u.cancel,u.result}
@@ -520,7 +656,9 @@ local function render(u)
  u.root:SetVisibility(4)
  local r=index and rows[index]
  for _,v in ipairs(u.more) do v:SetVisibility(r and 3 or 1)end
- putText(u.head,r and "РАСЦВЕТКИ                         –" or "РАСЦВЕТКИ                         +")
+ putText(u.head,heading(r))
+ putText(u.apply,tr("НАНЕСТИ","APPLY"))
+ putText(u.cancel,tr("ЗАКРЫТЬ","CLOSE"))
  for id,b in pairs(u.buttons)do
   b:SetVisibility((id=="header" or r and (id~="open" or #rows>1)) and 0 or 1)
  end
@@ -529,24 +667,27 @@ local function render(u)
  u.f:SetVisibility(allow and 3 or 1)
  refreshPreview()
  if #rows==0 then
-  putText(u.head,"Обнови сохранение")
+  putText(u.head,tr("Обнови сохранение","Save your game first"))
   u.buttons.header:SetVisibility(1)
  end
  if not r then return end
  u.marker.Slot:SetPosition({X=9,Y=choice=="fang" and 172 or choice and 134 or 96})
- putText(u.item,"Слот "..r.slot.."     /     Патроны "..r.ammo..(#rows>1 and "     /     "..index.." из "..#rows.."   >" or ""))
- putText(u.a,(choice and "     " or  "    ").."Заводская")
- putText(u.b,"    "..model[4])
- putText(u.f,"    "..model[5])
+ putText(u.item,tr("Слот ","Slot ")..r.slot..tr("     /     Патроны ","     /     Ammo ")..r.ammo..(#rows>1 and "     /     "..index..tr(" из "," of ")..#rows.."   >" or ""))
+ putText(u.a,(choice and "     " or  "    ")..titleFor(model,false))
+ putText(u.b,"    "..titleFor(model,true))
+ putText(u.f,"    "..titleFor(model,"fang"))
  local vip=model[6]=="Viper";local sg=model[6]=="M860"
- putText(u.result,msg or ("Сейчас     "..titleFor(model,selected(r.id))))
+ putText(u.result,msg or (tr("Сейчас     ","Current     ")..titleFor(model,selected(r.id))))
 end
 local function shop(cmd)
  if cmd then log("tech action "..cmd) end
  local c,proto,key=locate()
  if not c then clearTech();return end
  local data=getfile("inventory.txt")
- local idkey=tostring(c:GetAddress())..proto..key..data
+ -- Only query the game thread while the technician menu is visible.
+ local now=os.time()
+ if not context or now~=lang.checked then readLanguage();lang.checked=now end
+ local idkey=tostring(c:GetAddress())..proto..key..data..tr(":ru",":en")
  if context~=idkey then
   clearTech()
   context=idkey;rows={};model=styles[proto];original=iconPath(model,true)
@@ -571,7 +712,7 @@ local function shop(cmd)
   local r=rows[index]
   if choice~=selected(r.id) then remember(r.id,choice);last=nil;backoff=0 end
   appliedRow=index
-  msg=titleFor(model,choice).."     /     Слот "..r.slot.."     /     Готово"
+  msg=titleFor(model,choice)..tr("     /     Слот ","   /   Slot ")..r.slot..tr("     /     Готово","   /   Done")
   log("tech applied "..r.id.." "..tostring(choice))
  end
  render(ui);ui.drawn=context
@@ -888,5 +1029,5 @@ local function startSync()
 end
 local started,why=pcall(startSync)
 if not started then log(why) end
-log("ZonePaint 25.1 ready")
+log("ZonePaint 25.2 ready")
 
