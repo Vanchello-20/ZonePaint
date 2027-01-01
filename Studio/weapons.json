@@ -1,0 +1,420 @@
+{
+  "GunKora_HG": [
+    "/Game/_Stalker_2/weapons/pistol/pt_kora/Textures/T_pt_kora_base_D.T_pt_kora_base_D",
+    "/Game/_Stalker_2/weapons/pistol/pt_kora/Textures/T_pt_kora_classic_D.T_pt_kora_classic_D",
+    "/Game/_Stalker_2/weapons/pistol/pt_kora/Textures/T_pt_kora_mag_D.T_pt_kora_mag_D"
+  ],
+  "GunRhino_HG": [
+    "/Game/_Stalker_2/weapons/pistol/pt_rhino00000/T_pt_rhino00000_D.T_pt_rhino00000_D"
+  ],
+  "GunUDP_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_udp/Textures/T_p_udp_D.T_p_udp_D",
+    "/Game/_Stalker_2/weapons/pistol/p_udp/Textures/T_pt_udp_mag_D.T_pt_udp_mag_D"
+  ],
+  "GunAPB_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_apb/Textures/T_p_apb_D.T_p_apb_D"
+  ],
+  "GunPM_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_pm/Textures/T_pt_pm_D.T_pt_pm_D"
+  ],
+  "GunIntegral_PP": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/smg_integ/Textures/T_smg_integ_D.T_smg_integ_D"
+  ],
+  "GunM10_HG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/SM_smg_m1000/T_smg_m1000_D.T_smg_m1000_D"
+  ],
+  "GunViper_PP": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_vip/Textures/SM_smg_vip_D.SM_smg_vip_D",
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_vip/Textures/SM_smg_vip_mag_D.SM_smg_vip_mag_D"
+  ],
+  "GunBucket_PP": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_bucket0/Textures/T_smg_bucket0_D.T_smg_bucket0_D"
+  ],
+  "GunZubr_PP": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_zubr0/Textures/T_smg_zubr0_D.T_smg_zubr0_D"
+  ],
+  "GunFora230_PP": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/smg_fora230/Textures/T_WPN_Smg_Fora230_Body_01_D.T_WPN_Smg_Fora230_Body_01_D",
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/smg_fora230/Textures/T_WPN_Smg_Fora230_Mag_Empty_01_D.T_WPN_Smg_Fora230_Mag_Empty_01_D"
+  ],
+  "GunAKU_PP": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_aku/Textures/T_smg_aksu_D.T_smg_aksu_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak_mag_D.T_ar_ak_mag_D"
+  ],
+  "GunM16_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_D.T_ar_m160_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_mag_D.T_ar_m160_mag_D"
+  ],
+  "GunArev_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/Textures/T_Wpn_Arev_Barrel_01_D.T_Wpn_Arev_Barrel_01_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/Textures/T_Wpn_Arev_Lower_01_D.T_Wpn_Arev_Lower_01_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/Textures/T_Wpn_Arev_Upper_01_D.T_Wpn_Arev_Upper_01_D"
+  ],
+  "GunG37_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_gp3/Textures/T_ar_gp3_base_D.T_ar_gp3_base_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_gp3/Textures/T_ar_gp3_mag_D.T_ar_gp3_mag_D"
+  ],
+  "GunKharod_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_kharod000/T_ar_kharod000_base_D.T_ar_kharod000_base_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_kharod000/T_ar_kharod000_removable_D.T_ar_kharod000_removable_D"
+  ],
+  "GunGrim_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SK_ar_grim0/Textures/T_ar_grim0_a_D.T_ar_grim0_a_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SK_ar_grim0/Textures/T_ar_grim0_b_D.T_ar_grim0_b_D"
+  ],
+  "GunDnipro_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_dnipro/Textures/T_ar_dnican_1ID_D.T_ar_dnican_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_dnipro/Textures/T_ar_dnican_2ID_D.T_ar_dnican_2ID_D"
+  ],
+  "GunFora_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_fora0/T_ar_fora0_a_D.T_ar_fora0_a_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_fora0/T_ar_fora0_b_D.T_ar_fora0_b_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_fora0/T_ar_fora0_mag_D.T_ar_fora0_mag_D"
+  ],
+  "GunAK74_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_1ID_D.T_ar_ak74_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_2ID_D.T_ar_ak74_2ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak_mag_D.T_ar_ak_mag_D"
+  ],
+  "GunLavina_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_lav/Textures/T_ar_lav_D.T_ar_lav_D"
+  ],
+  "GunGvintar_ST": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_gvintar0/T_sr_gvi_D.T_sr_gvi_D"
+  ],
+  "GunM860_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_m86000/Textures/T_shg_m86000000000_a_D.T_shg_m86000000000_a_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_m86000/Textures/T_shg_m86000000000_b_D.T_shg_m86000000000_b_D"
+  ],
+  "GunRam2_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/shg_ram2/T_sg_ram2_part1_D.T_sg_ram2_part1_D",
+    "/Game/_Stalker_2/weapons/shotgun/shg_ram2/T_sg_ram2_part2_D.T_sg_ram2_part2_D"
+  ],
+  "GunSPSA_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_spsa00/Textures/T_shg_spsa00_01_D.T_shg_spsa00_01_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_spsa00/Textures/T_shg_spsa00_02_D.T_shg_spsa00_02_D"
+  ],
+  "GunD12_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_d1200/8k/T_shg_d1200_D.T_shg_d1200_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_d1200/8k/T_shg_d1200_mag_D.T_shg_d1200_mag_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_d1200/8k/T_shg_d1200_stock_D.T_shg_d1200_stock_D"
+  ],
+  "GunObrez_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/sg_obrez/Textures/T_shg_obrez_ID1_D.T_shg_obrez_ID1_D",
+    "/Game/_Stalker_2/weapons/shotgun/sg_obrez/Textures/T_shg_obrez_ID2_D.T_shg_obrez_ID2_D"
+  ],
+  "GunTOZ_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/sg_toz/Textures/T_shg_toz_D.T_shg_toz_D"
+  ],
+  "GunGP3A_DMR": [
+    "/Game/_Stalker_2/weapons/DMR/dmr_gp3a/Textures/T_Wpn_Gp3a_Body_01_D.T_Wpn_Gp3a_Body_01_D"
+  ],
+  "GunM701_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_m701/Textures/T_sr_m701_D.T_sr_m701_D"
+  ],
+  "GunMark_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_carabine_mar/Textures/T_sr_carabine_mar_D.T_sr_carabine_mar_D"
+  ],
+  "GunGauss_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/SM_sr_gauss/Textures/T_sr_gauss_1D_D.T_sr_gauss_1D_D",
+    "/Game/_Stalker_2/weapons/sniper_riffle/SM_sr_gauss/Textures/T_sr_gauss_2D_D.T_sr_gauss_2D_D"
+  ],
+  "GunSVDM_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_svm/Textures/T_sr_svm_D.T_sr_svm_D"
+  ],
+  "GunSVU_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_svu/Textures/T_sr_svu_D.T_sr_svu_D"
+  ],
+  "GunSKP_DMR": [
+    "/Game/_Stalker_2/weapons/DMR/dmr_skp/Textures/T_Wpn_SKP_Body_01_D.T_Wpn_SKP_Body_01_D",
+    "/Game/_Stalker_2/weapons/DMR/dmr_skp/Textures/T_Wpn_SKP_PolymerBody_01_D.T_Wpn_SKP_PolymerBody_01_D"
+  ],
+  "GunMosina_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_ThreeLine/Textures/T_sr_threeline_loge_D.T_sr_threeline_loge_D",
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_ThreeLine/Textures/T_sr_threeline_rifle_D.T_sr_threeline_rifle_D"
+  ],
+  "GunThreeLine_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_ThreeLine/Textures/T_sr_threeline_loge_D.T_sr_threeline_loge_D",
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_ThreeLine/Textures/T_sr_threeline_rifle_D.T_sr_threeline_rifle_D"
+  ],
+  "GunPKP_MG": [
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_bolt_D.T_mg_pkp00000_bolt_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_newbarrel_D.T_mg_pkp00000_newbarrel_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_part1_D.T_mg_pkp00000_part1_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_part2_D.T_mg_pkp00000_part2_D"
+  ],
+  "GunRPD_MG": [
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part1_D.T_mgp_part1_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part2_D.T_mgp_part2_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part3_D.T_mgp_part3_D"
+  ],
+  "GunRpg7_GL": [
+    "/Game/_Stalker_2/weapons/grenade_launcher/SM_gl_rpg7/Textures/T_gl_rpg7_a_D.T_gl_rpg7_a_D",
+    "/Game/_Stalker_2/weapons/grenade_launcher/SM_gl_rpg7/Textures/T_gl_rpg7_b_D.T_gl_rpg7_b_D"
+  ],
+  "Gun_ModelCompact_HG": [
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Handgun/Rhino/Skins/modcomp/Textures/T_pt_rhino_skin_modcomp_D.T_pt_rhino_skin_modcomp_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Handgun/Rhino/Skins/modcomp/Textures/T_pt_rhino_skin_modcomp_barell_D.T_pt_rhino_skin_modcomp_barell_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Handgun/Rhino/Skins/modcomp/Textures/T_pt_rhino_skin_modcomp_grip_D.T_pt_rhino_skin_modcomp_grip_D"
+  ],
+  "Gun_ModelSpecial_HG": [
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Handgun/Rhino/Skins/modcomp/Textures/T_pt_rhino_skin_modcomp_D.T_pt_rhino_skin_modcomp_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Handgun/Rhino/Skins/modcomp/Textures/T_pt_rhino_skin_modcomp_barell_D.T_pt_rhino_skin_modcomp_barell_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Handgun/Rhino/Skins/modcomp/Textures/T_pt_rhino_skin_modcomp_grip_D.T_pt_rhino_skin_modcomp_grip_D"
+  ],
+  "GunNightStalker_HG": [
+    "/Game/_Stalker_2/weapons/pistol/pt_kora/skins/NightStalker/Textures/T_pt_nighstalker_base_D.T_pt_nighstalker_base_D",
+    "/Game/_Stalker_2/weapons/pistol/pt_kora/skins/NightStalker/Textures/T_pt_nighstalker_tactical_D.T_pt_nighstalker_tactical_D"
+  ],
+  "Gun_Krivenko_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_udp/Textures/T_pt_udp_is_D.T_pt_udp_is_D",
+    "/Game/_Stalker_2/weapons/pistol/p_udp/skins/krivenko/Textures/T_pt_udp_skin_krivenko_D.T_pt_udp_skin_krivenko_D"
+  ],
+  "Gun_GStreet_HG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/SM_smg_m1000/T_smg_m1000_D.T_smg_m1000_D"
+  ],
+  "Gun_ProjectY_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_pm/Textures/T_pt_pm_D.T_pt_pm_D"
+  ],
+  "Gun_Encourage_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_apb/skins/encouragement/Textures/T_pt_apb_skin_encouragement_D.T_pt_apb_skin_encouragement_D"
+  ],
+  "Gun_Sbanger_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_apb/Textures/T_p_apb_D.T_p_apb_D"
+  ],
+  "Gun_Deadeye_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_udp/Textures/T_pt_udp_comp_D.T_pt_udp_comp_D",
+    "/Game/_Stalker_2/weapons/pistol/p_udp/Textures/T_pt_udp_is_D.T_pt_udp_is_D",
+    "/Game/_Stalker_2/weapons/pistol/p_udp/Textures/T_pt_udp_rubber_D.T_pt_udp_rubber_D",
+    "/Game/_Stalker_2/weapons/pistol/p_udp/skins/Deadeye/Textures/T_pt_udp_skin_deadeye_D.T_pt_udp_skin_deadeye_D"
+  ],
+  "Gun_Star_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_pm/Textures/T_pt_pm_D.T_pt_pm_D"
+  ],
+  "Gun_PistolMonolith_HG": [
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/Handgun/PTM/Skins/monolith/Textures/T_pt_ptm_skin_monolith_D.T_pt_ptm_skin_monolith_D",
+    "/Game/_Stalker_2/weapons/pistol/p_pm/Textures/T_pt_pm_D.T_pt_pm_D"
+  ],
+  "Gun_SkifGun_HG": [
+    "/Game/_Stalker_2/weapons/pistol/p_pm/Textures/T_pt_pm_D.T_pt_pm_D"
+  ],
+  "Gun_SMGMonolith_SMG": [
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/SMG/Viper/Skins/Monolit/Textures/T_smg_viper_skin_monolith_D.T_smg_viper_skin_monolith_D",
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_vip/Textures/SM_smg_vip_mag_D.SM_smg_vip_mag_D"
+  ],
+  "Gun_RatKiller_SMG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_zubr0/Textures/T_smg_zubr0_D.T_smg_zubr0_D"
+  ],
+  "Gun_Spitter_SMG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_bucket0/Textures/T_smg_bucket0_D.T_smg_bucket0_D",
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_bucket0/skins/spitter/Textures/T_smg_bucket0_skin_spitter_D.T_smg_bucket0_skin_spitter_D"
+  ],
+  "Gun_Logarithm_SMG": [
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/SMG/Integral/Skins/riemann/Textures/T_smg_integral_skin_riemann_D.T_smg_integral_skin_riemann_D"
+  ],
+  "Gun_Spitfire_SMG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_aku/skin/spitfire/Textures/T_smg_aku_skin_spitfire_D.T_smg_aku_skin_spitfire_D"
+  ],
+  "Gun_Silence_SMG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_aku/skin/silence/Textures/T_smg_aku_skin_silence_D.T_smg_aku_skin_silence_D"
+  ],
+  "Gun_Shakh_SMG": [
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_vip/Textures/SM_smg_vip_mag_D.SM_smg_vip_mag_D",
+    "/Game/_Stalker_2/weapons/pistol_mashine_gun/pp_vip/skins/shah/Textures/T_smg_vip_skin_shah_D.T_smg_vip_skin_shah_D"
+  ],
+  "Gun_RifleMonolith_AR": [
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/AssaultRifle/AR416/Skins/monolith/Textures/T_ar_ar416_skin_monolith_D.T_ar_ar416_skin_monolith_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_mag_D.T_ar_m160_mag_D"
+  ],
+  "Gun_Unknown_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_D.T_ar_m160_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_mag_D.T_ar_m160_mag_D"
+  ],
+  "GunG37V2_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_gp3/Textures/T_ar_gp3_base_D.T_ar_gp3_base_D"
+  ],
+  "GunArevPrecise_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/skins/ArevPrecise/Textures/T_Wpn_Arev_SkinPrecise_Barrel_01_D.T_Wpn_Arev_SkinPrecise_Barrel_01_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/skins/ArevPrecise/Textures/T_Wpn_Arev_SkinPrecise_Lower_01_D.T_Wpn_Arev_SkinPrecise_Lower_01_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/skins/ArevPrecise/Textures/T_Wpn_Arev_SkinPrecise_Upper_01_D.T_Wpn_Arev_SkinPrecise_Upper_01_D"
+  ],
+  "Gun_SOFMOD_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_D.T_ar_m160_D"
+  ],
+  "Gun_Veteran_AR": [
+    "/Game/GameLite/DLCGameData/PreOrder/Content/Weapons/AssaultRifle/Gvintar/Skins/Veteran/Textures/T_sr_gvintar_skin_veteran_D.T_sr_gvintar_skin_veteran_D"
+  ],
+  "Gun_S15_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SK_ar_grim0/Textures/T_ar_grim0_b_D.T_ar_grim0_b_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SK_ar_grim0/skins/545/Textures/T_ar_grim0_a_skin_545_D.T_ar_grim0_a_skin_545_D"
+  ],
+  "Gun_Novator_AR": [
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/AssaultRifle/Fora/Skins/lullaby/Textures/T_ar_fora_a_skin_lullaby_D.T_ar_fora_a_skin_lullaby_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/AssaultRifle/Fora/Skins/lullaby/Textures/T_ar_fora_b_skin_lullaby_D.T_ar_fora_b_skin_lullaby_D"
+  ],
+  "Gun_Combatant_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_1ID_D.T_ar_ak74_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_2ID_D.T_ar_ak74_2ID_D"
+  ],
+  "Gun_Merc_AR": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_gvintar0/skins/mercenary/Textures/T_sr_gvi_skin_mercenary_D.T_sr_gvi_skin_mercenary_D"
+  ],
+  "Gun_Sharpshooter_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/ar_m160/T_ar_m160_D.T_ar_m160_D"
+  ],
+  "Gun_Decider_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_fora0/T_ar_fora0_a_D.T_ar_fora0_a_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_fora0/T_ar_fora0_b_D.T_ar_fora0_b_D"
+  ],
+  "Gun_Sotnyk_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_dnipro/Textures/T_ar_dnican_1ID_D.T_ar_dnican_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_dnipro/Textures/T_ar_dnican_2ID_D.T_ar_dnican_2ID_D"
+  ],
+  "Gun_Trophy_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_lav/skins/trophy/Textures/T_ar_lav_skin_trophy_D.T_ar_lav_skin_trophy_D"
+  ],
+  "Gun_Drowned_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak_mag_D.T_ar_ak_mag_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/skins/drowned/Textures/T_ar_ak74_1ID_skin_drowned_D.T_ar_ak74_1ID_skin_drowned_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/skins/drowned/Textures/T_ar_ak74_2ID_skin_drowned_D.T_ar_ak74_2ID_skin_drowned_D"
+  ],
+  "GunAK74_Korshunov_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_korshun_1ID_D.T_ar_ak74_korshun_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_korshun_2ID_D.T_ar_ak74_korshun_2ID_D"
+  ],
+  "GunAK74_Strelok_ST": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_1ID_D.T_ar_ak74_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_2ID_D.T_ar_ak74_2ID_D"
+  ],
+  "Gun_Lummox_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_1ID_D.T_ar_ak74_1ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak74_2ID_D.T_ar_ak74_2ID_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_ak74/Textures/T_ar_ak_mag_D.T_ar_ak_mag_D"
+  ],
+  "Gun_Gabion_AR": [
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/AssaultRifle/Lavina/Skins/gabion/Textures/T_ar_lavina_skin_gabion_D.T_ar_lavina_skin_gabion_D",
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/AssaultRifle/Lavina/Skins/gabion/Textures/T_ar_lavina_skin_gabion_attachments_D.T_ar_lavina_skin_gabion_attachments_D"
+  ],
+  "Gun_ShotgunMonolith_SG": [
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/Shotgun/Cracker/Skins/monolith/Textures/T_shg_cracker_a_skin_monolith_D.T_shg_cracker_a_skin_monolith_D",
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/Shotgun/Cracker/Skins/monolith/Textures/T_shg_cracker_b_skin_monolith_D.T_shg_cracker_b_skin_monolith_D"
+  ],
+  "Gun_Margach_SG": [
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Shotgun/D12/Skins/Margach/Textures/T_shg_d12_skin_margach_D.T_shg_d12_skin_margach_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Shotgun/D12/Skins/Margach/Textures/T_shg_d12_skin_margach_grip_D.T_shg_d12_skin_margach_grip_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Shotgun/D12/Skins/Margach/Textures/T_shg_d12_skin_margach_quadrail_D.T_shg_d12_skin_margach_quadrail_D",
+    "/Game/GameLite/DLCGameData/Ultimate/Content/Weapons/Shotgun/D12/Skins/Margach/Textures/T_shg_d12_skin_margach_stock_D.T_shg_d12_skin_margach_stock_D"
+  ],
+  "Gun_Rail_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/sg_toz/Textures/T_shg_toz_D.T_shg_toz_D"
+  ],
+  "Gun_Texas_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/shg_ram2/skins/texas/Textures/T_sg_ram2_part1_skin_texas_D.T_sg_ram2_part1_skin_texas_D",
+    "/Game/_Stalker_2/weapons/shotgun/shg_ram2/skins/texas/Textures/T_sg_ram2_part2_skin_texas_D.T_sg_ram2_part2_skin_texas_D"
+  ],
+  "Gun_Predator_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_m86000/skins/Predator/Textures/T_shg_m86000000000_skin_predator_a_D.T_shg_m86000000000_skin_predator_a_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_m86000/skins/Predator/Textures/T_shg_m86000000000_skin_predator_b_D.T_shg_m86000000000_skin_predator_b_D"
+  ],
+  "Gun_Sledgehammer_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_spsa00/skins/Sledgehammer/Textures/T_shg_spsa00_skin_sledgehammer_reciever_D.T_shg_spsa00_skin_sledgehammer_reciever_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_spsa00/skins/Sledgehammer/Textures/T_shg_spsa00_skin_sledgehammer_stock_D.T_shg_spsa00_skin_sledgehammer_stock_D"
+  ],
+  "GunGonta_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_ThreeLine/Textures/T_sr_threeline_loge_D.T_sr_threeline_loge_D",
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_ThreeLine/Textures/T_sr_threeline_rifle_D.T_sr_threeline_rifle_D"
+  ],
+  "Gun_Zvirolov_SR": [
+    "/Game/GameLite/DLCGameData/Deluxe/Content/Weapons/SniperRIfle/M701/Skins/Trapper/Textures/T_sr_m701_skin_trapper_D.T_sr_m701_skin_trapper_D"
+  ],
+  "Gun_Cavalier_SR": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_m701/Textures/T_sr_m701_D.T_sr_m701_D"
+  ],
+  "Gun_Partner_SR": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_carabine_mar/skins/partner/Textures/T_sr_carabine_mar_skin_partner_D.T_sr_carabine_mar_skin_partner_D"
+  ],
+  "Gun_Whip_SR": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_svu/skins/whip/Textures/T_sr_svu_skin_whip_D.T_sr_svu_skin_whip_D"
+  ],
+  "Gun_Lynx_SR": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_svm/skins/lynx/Textures/T_sr_svm_skin_lynx_D.T_sr_svm_skin_lynx_D"
+  ],
+  "GunGauss_Scar_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/SM_sr_gauss/Textures/T_sr_gauss_1D_D.T_sr_gauss_1D_D",
+    "/Game/_Stalker_2/weapons/sniper_riffle/SM_sr_gauss/Textures/T_sr_gauss_2D_D.T_sr_gauss_2D_D"
+  ],
+  "Gun_EM1_SR": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/SM_sr_gauss/Textures/T_sr_gauss_1D_D.T_sr_gauss_1D_D",
+    "/Game/_Stalker_2/weapons/sniper_riffle/SM_sr_gauss/Textures/T_sr_gauss_2D_D.T_sr_gauss_2D_D"
+  ],
+  "Gun_Redemption_MG": [
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part1_D.T_mgp_part1_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part2_D.T_mgp_part2_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part3_D.T_mgp_part3_D"
+  ],
+  "Gun_Tank_MG": [
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_bolt_D.T_mg_pkp00000_bolt_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/skins/tank/Textures/T_mg_pkp00000_newbarrel_skin_tank_D.T_mg_pkp00000_newbarrel_skin_tank_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/skins/tank/Textures/T_mg_pkp00000_part1_skin_tank_D.T_mg_pkp00000_part1_skin_tank_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/skins/tank/Textures/T_mg_pkp00000_part2_skin_tank_D.T_mg_pkp00000_part2_skin_tank_D"
+  ],
+  "Gun_FDensity_MG": [
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part1_D.T_mgp_part1_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part2_D.T_mgp_part2_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_mgp/Textures/T_mgp_part3_D.T_mgp_part3_D"
+  ],
+  "GunPKP_Korshunov_MG": [
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_bolt_D.T_mg_pkp00000_bolt_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_newbarrel_D.T_mg_pkp00000_newbarrel_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_part1_D.T_mg_pkp00000_part1_D",
+    "/Game/_Stalker_2/weapons/machinegun/SM_mg_pkp00000/Textures/T_mg_pkp00000_part2_D.T_mg_pkp00000_part2_D"
+  ],
+  "GunArevLight_AR": [
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_Arev/Skins/ArevLight/Textures/T_Wpn_Arev_SkinLight_Barrel_01_D.T_Wpn_Arev_SkinLight_Barrel_01_D",
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_Arev/Skins/ArevLight/Textures/T_Wpn_Arev_SkinLight_Lower_01_D.T_Wpn_Arev_SkinLight_Lower_01_D",
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_Arev/Skins/ArevLight/Textures/T_Wpn_Arev_SkinLight_Upper_01_D.T_Wpn_Arev_SkinLight_Upper_01_D"
+  ],
+  "GunWarszawa_AR": [
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/Textures/T_Wpn_Arev_Barrel_01_D.T_Wpn_Arev_Barrel_01_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/Textures/T_Wpn_Arev_Lower_01_D.T_Wpn_Arev_Lower_01_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/st_arev/Textures/T_Wpn_Arev_Upper_01_D.T_Wpn_Arev_Upper_01_D"
+  ],
+  "GunAK9_ST": [
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_AK74/Skins/AK9/Textures/T_Wpn_Ak9_Skin9x39_1ID_D.T_Wpn_Ak9_Skin9x39_1ID_D",
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_AK74/Skins/AK9/Textures/T_Wpn_Ak9_Skin9x39_2ID_D.T_Wpn_Ak9_Skin9x39_2ID_D"
+  ],
+  "GunDniproDuty_ST": [
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_Dnipro/Skins/DniproDuty/Textures/T_Wpn_Dnipro_SkinDuty_1ID_D.T_Wpn_Dnipro_SkinDuty_1ID_D",
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_Dnipro/Skins/DniproDuty/Textures/T_Wpn_Dnipro_SkinDuty_2ID_D.T_Wpn_Dnipro_SkinDuty_2ID_D"
+  ],
+  "GunKharodFreedom_ST": [
+    "/Game/_DLC1/Weapons/AssaultRifles/ar_Kharod/Skins/KharodFreedom/Textures/T_Wpn_Kharod_SkinFreedom_Base_D.T_Wpn_Kharod_SkinFreedom_Base_D",
+    "/Game/_Stalker_2/weapons/sturm_riffle/SM_ar_kharod000/T_ar_kharod000_removable_D.T_ar_kharod000_removable_D"
+  ],
+  "GunClapper_SG": [
+    "/Game/_DLC1/Weapons/Shotguns/shg_M860/Skins/Clapper/Texture/T_Wpn_M860_SkinClapper_A_D.T_Wpn_M860_SkinClapper_A_D",
+    "/Game/_DLC1/Weapons/Shotguns/shg_M860/Skins/Clapper/Texture/T_Wpn_M860_SkinClapper_B_D.T_Wpn_M860_SkinClapper_B_D"
+  ],
+  "GunSPSA_Sniper_SG": [
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_spsa00/Textures/T_shg_spsa00_01_D.T_shg_spsa00_01_D",
+    "/Game/_Stalker_2/weapons/shotgun/SM_shg_spsa00/Textures/T_shg_spsa00_02_D.T_shg_spsa00_02_D"
+  ],
+  "GunDefender_SG": [
+    "/Game/_DLC1/Weapons/Shotguns/shg_D12/Skins/Defender/Textures/T_Wpn_D12_SkinDuty_Body_01_D.T_Wpn_D12_SkinDuty_Body_01_D",
+    "/Game/_DLC1/Weapons/Shotguns/shg_D12/Skins/Defender/Textures/T_Wpn_D12_SkinDuty_ScopeRail_01_D.T_Wpn_D12_SkinDuty_ScopeRail_01_D",
+    "/Game/_DLC1/Weapons/Shotguns/shg_D12/Skins/Defender/Textures/T_Wpn_D12_SkinDuty_Stock_01_D.T_Wpn_D12_SkinDuty_Stock_01_D"
+  ],
+  "GunFallschirmjager_DMR": [
+    "/Game/_DLC1/Weapons/DMR/dmr_gp3a/Skins/Fallschirmjager/Textures/T_Wpn_Gp3a_SkinFallschirmjager_Body_01_D.T_Wpn_Gp3a_SkinFallschirmjager_Body_01_D"
+  ],
+  "GunSVU_CQB_SP": [
+    "/Game/_Stalker_2/weapons/sniper_riffle/sr_svu/Textures/T_sr_svu_D.T_sr_svu_D"
+  ],
+  "GunHSG72_DMR": [
+    "/Game/_DLC1/Weapons/DMR/dmr_gp3a/Skins/HSG72/Textures/T_Wpn_Gp3a_SkinHSG-72_Body_02_D.T_Wpn_Gp3a_SkinHSG-72_Body_02_D"
+  ],
+  "GunTundra_DMR": [
+    "/Game/_DLC1/Weapons/DMR/dmr_SKP/Skins/Tundra/Textures/T_Wpn_SKP_SkinTundra_WoodenBody_01_D.T_Wpn_SKP_SkinTundra_WoodenBody_01_D",
+    "/Game/_Stalker_2/weapons/DMR/dmr_skp/Textures/T_Wpn_SKP_Body_01_D.T_Wpn_SKP_Body_01_D"
+  ]
+}

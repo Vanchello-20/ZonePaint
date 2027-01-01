@@ -1,0 +1,5 @@
+numpy>=2.2,<3
+pillow>=11,<14
+cityhash==0.4.11
+ispc_texcomp==1.0.1
+texture2ddecoder==1.0.6
