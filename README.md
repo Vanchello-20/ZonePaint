@@ -1,6 +1,6 @@
 # ZonePaint · S.T.A.L.K.E.R. 2 — Heart of Chornobyl
 
-[Русский](#русский) · [English](#english) · [Nexus Mods](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715) · [Скачать / Download 25.1](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715?tab=files)
+[Русский](#русский) · [English](#english) · [Nexus Mods](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715) · [Скачать / Download 25.2](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715?tab=files)
 
 **Steam · Windows x64 · UE4SS · Python 3.13 x64 · pyooz 0.0.8**
 
@@ -8,6 +8,8 @@
 > Download the full Nexus archive for Vortex. GitHub’s source ZIP omits textures and UI images.
 
 ## Русский
+
+**Новое в 25.2** — автоматический выбор языка. При русском языке текста игры панель и названия расцветок отображаются на русском. При любом другом языке текста — на английском. Язык озвучки на выбор не влияет.
 
 У техника можно примерить две расцветки, бесплатно нанести одну из них или вернуть заводскую. Даже два одинаковых пистолета можно покрасить по-разному. Рисунок виден в руках, в инвентаре и в меню улучшений.
 
@@ -32,7 +34,7 @@ if (!(Test-Path $p)) { $p = "$env:ProgramFiles\Python313\python.exe" }
 
 Дождитесь **ZonePaint OK**. При ошибке прав доступа установите Python для текущего пользователя и повторите шаг 3. Не добавляйте --user к команде pip. Изолированный режим Python не видит такие пакеты.
 
-**4.** Скачайте [ZonePaint 25.1](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715?tab=files) через Mod Manager Download. В Vortex нажмите Install → Enable → Deploy Mods. Для ручной загрузки используйте Mods → Install From File и выберите ZIP целиком. Проверьте UE4SS Load Order и запустите игру через Steam.
+**4.** Скачайте [ZonePaint 25.2](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715?tab=files) через Mod Manager Download. В Vortex нажмите Install → Enable → Deploy Mods. Для ручной загрузки используйте Mods → Install From File и выберите ZIP целиком. Проверьте UE4SS Load Order и запустите игру через Steam.
 
 ### 02   Первая окраска
 
@@ -44,7 +46,7 @@ if (!(Test-Path $p)) { $p = "$env:ProgramFiles\Python313\python.exe" }
 
 ### 03   Совместимость и данные
 
-Steam, Windows x64. Интерфейс мода на русском. Game Pass, GOG и Epic не проверены. В каталоге 216 расцветок для 108 позиций. Доступность зависит от версии игры и DLC. Семь позиций пока не удалось сопоставить с игровыми прототипами. Нож, гранаты и подствольники не входят.
+Steam, Windows x64. При русском языке текста игры панель и названия расцветок отображаются на русском. При любом другом языке текста — на английском. Язык озвучки на выбор не влияет. Game Pass, GOG и Epic не проверены. В каталоге 216 расцветок для 108 позиций. Доступность зависит от версии игры и DLC. Семь позиций пока не удалось сопоставить с игровыми прототипами. Нож, гранаты и подствольники не входят.
 
 Lua запускает pythonw.exe на время игры. Скрипт локально читает последнее сохранение Steam, чтобы сопоставить оружие со слотами. Файлы .sav остаются без изменений.
 
@@ -55,7 +57,7 @@ ZonePaint-sync-status.txt — журнал синхронизации
 
 ### 04   Если что-то пошло не так
 
-**Нет панели.** Выберите поддерживаемое экипированное оружие. Проверьте UE4SS, Deploy Mods и перезапустите игру. В Stalker2\Binaries\Win64\ue4ss\UE4SS.log ищите «ZonePaint 25.1 ready».
+**Нет панели.** Выберите поддерживаемое экипированное оружие. Проверьте UE4SS, Deploy Mods и перезапустите игру. В Stalker2\Binaries\Win64\ue4ss\UE4SS.log ищите «ZonePaint 25.2 ready».
 
 **Окрашен другой экземпляр.** Сделайте новое сохранение и проверьте, появилась ли свежая запись synced в ZonePaint-sync-status.txt. Знаки % и ! в пути игры блокируют запуск синхронизатора.
 
@@ -71,11 +73,13 @@ ZonePaint-sync-status.txt — журнал синхронизации
 
 ### Исходники и проверка
 
-Компиляция не нужна. Распакуйте версию 25.1 с Nexus. Папки для исходников указаны в таблице ниже относительно каталога мода. Оставьте 432 PNG и папку Stalker2/Content без изменений. Для Vortex поместите папку Stalker2 в корень ZIP. Лицензия GPL-3.0-or-later относится к отдельному скрипту чтения сохранений. См. [NOTICE.txt](NOTICE.txt).
+Компиляция не нужна. Распакуйте версию 25.2 с Nexus. Папки для исходников указаны в таблице ниже относительно каталога мода. Оставьте 432 PNG и папку Stalker2/Content без изменений. Для Vortex поместите папку Stalker2 в корень ZIP. Лицензия GPL-3.0-or-later относится к отдельному скрипту чтения сохранений. См. [NOTICE.txt](NOTICE.txt).
 
 ---
 
 ## English
+
+**New in 25.2 — English UI.** The panel and all 216 finish names use English unless the game text is set to Russian. Voice language has no effect.
 
 Preview two finishes at a technician, apply one for free or restore the factory look. Even two identical pistols can have different finishes. You’ll see your choice in first person, in your inventory and on the upgrade screen.
 
@@ -100,19 +104,19 @@ if (!(Test-Path $p)) { $p = "$env:ProgramFiles\Python313\python.exe" }
 
 Wait for **ZonePaint OK**. If access is denied, use a per-user Python installation and repeat step 3. Do not add --user to pip. Isolated Python cannot see those packages.
 
-**4.** Download [ZonePaint 25.1](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715?tab=files) using Mod Manager Download. In Vortex, select Install → Enable → Deploy Mods. For manual downloads use Mods → Install From File and select the intact ZIP. Check UE4SS Load Order and start the game through Steam.
+**4.** Download [ZonePaint 25.2](https://www.nexusmods.com/stalker2heartofchornobyl/mods/3715?tab=files) using Mod Manager Download. In Vortex, select Install → Enable → Deploy Mods. For manual downloads use Mods → Install From File and select the intact ZIP. Check UE4SS Load Order and start the game through Steam.
 
 ### 02   Paint your first weapon
 
 Equip a weapon in slot 2, 3 or 4. Save the game and wait a few seconds.  
-At a technician open Upgrades, select the weapon and click **Расцветки** (Finishes). Click a name to preview it.  
-**Нанести** applies the finish. **Закрыть** cancels the preview. To reset, choose **Заводская** (Factory) and click **Нанести**.
+At a technician open Upgrades, select the weapon and click **Weapon Skins**. Click a name to preview it.  
+**Apply** applies the finish. **Close** cancels the preview. To reset, choose **Factory** and click **Apply**.
 
 **After swapping weapons** or loading an older save, make a fresh save. Until then, a finish may appear on the wrong weapon. Loading an older save does not revert your paint choices.
 
 ### 03   Compatibility and local data
 
-Steam, Windows x64. The mod UI is in Russian. Game Pass, GOG and Epic are untested. The catalog contains 216 finishes across 108 entries. Availability varies by patch and DLC. Seven entries remain unmatched to in-game prototypes. Knives, grenades and underbarrel launchers are excluded.
+Steam, Windows x64. The panel and all 216 finish names use English unless the game text is set to Russian. Voice language has no effect. Game Pass, GOG and Epic are untested. The catalog contains 216 finishes across 108 entries. Availability varies by patch and DLC. Seven entries remain unmatched to in-game prototypes. Knives, grenades and underbarrel launchers are excluded.
 
 Lua starts pythonw.exe for the duration of the game. The helper reads the most recent Steam save locally to match weapons to slots. It leaves .sav files unchanged.
 
@@ -123,7 +127,7 @@ ZonePaint-sync-status.txt — sync status
 
 ### 04   Troubleshooting
 
-**Missing panel.** Select a supported equipped weapon. Check UE4SS, deploy mods and restart the game. Look for “ZonePaint 25.1 ready” in Stalker2\Binaries\Win64\ue4ss\UE4SS.log.
+**Missing panel.** Select a supported equipped weapon. Check UE4SS, deploy mods and restart the game. Look for “ZonePaint 25.2 ready” in Stalker2\Binaries\Win64\ue4ss\UE4SS.log.
 
 **Wrong weapon painted.** Create a fresh save and look for a new synced entry in ZonePaint-sync-status.txt. The helper will not start if the game path contains % or !.
 
@@ -139,7 +143,7 @@ Close the game. Keep only one version enabled. In Vortex select Disable or Remov
 
 ### Source layout and verification
 
-No compilation is needed. Unpack the 25.1 Nexus release and place the scripts at the paths below, relative to the mod folder. Keep all 432 PNGs and Stalker2/Content unchanged. For Vortex, package Stalker2 at the ZIP root. The standalone save reader is GPL-3.0-or-later. See [NOTICE.txt](NOTICE.txt).
+No compilation is needed. Unpack the 25.2 Nexus release and place the scripts at the paths below, relative to the mod folder. Keep all 432 PNGs and Stalker2/Content unchanged. For Vortex, package Stalker2 at the ZIP root. The standalone save reader is GPL-3.0-or-later. See [NOTICE.txt](NOTICE.txt).
 
 ## Файлы / Files
 
@@ -151,6 +155,6 @@ No compilation is needed. Unpack the 25.1 Nexus release and place the scripts at
 | sync.py, mapping.py, ptmread.py, NOTICE.txt, GPL-3.0.txt | Sync/ |
 | enabled.txt | Корень мода / Mod root |
 
-**SHA-256 · ZonePaint-25.1-Steam-Vortex.zip**
+**SHA-256 · ZonePaint-25.2-Steam-Vortex.zip**
 
-    FD3D64F1E3A5421D838F98D370DA5E0A6F6CDEE6330F59E5D9F7FAF6DC6EE4B4
+    23F8B9187D02C7FEAA72FC344BA2E75473CEFC4BF6CA360FCF800BC449917341
