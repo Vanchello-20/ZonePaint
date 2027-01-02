@@ -1,0 +1,51 @@
+ZonePaint 27.1 • Troubleshooting / Решение проблем
+Windows PowerShell 5.1
+
+EN • Close the game. Open Windows PowerShell from Start. Copy one command at a time. For a standard installation run 04 and then 03. If python is not recognized or multiple versions are installed, try 05 instead. Success looks like ZONEPAINT OK. Only 04, 04b, 05 and 06 install or reinstall pyooz. Use 06 only if the library is broken. Use standard CPython 3.10–3.14 x64 with pip. Python 3.13 is recommended. Avoid free-threaded builds.
+RU • Закройте игру. Откройте Windows PowerShell через «Пуск». Копируйте по одной команде. Для обычной установки выполните 04, затем 03. Если python не найден или установлено несколько версий, попробуйте вместо них 05. Признак успеха — ZONEPAINT OK. Только 04, 04b, 05 и 06 устанавливают или переустанавливают pyooz. Команда 06 нужна только при повреждении библиотеки. Используйте стандартный CPython 3.10–3.14 x64 с pip. Рекомендуется 3.13. Сборки free-threaded не поддерживаются.
+
+01 · Python version and location / Версия и путь Python
+python -I -c "import sys,struct; print('Python:',sys.version); print('Architecture:',struct.calcsize('P')*8,'bit'); print('Location:',sys.executable)"
+
+02 · Python Launcher list / Список Python Launcher
+py -0p
+
+02b · PATH lookup / Поиск в PATH
+Get-Command python,python3,py -ErrorAction SilentlyContinue | Select-Object Name,Source
+
+03 · Check installation / Проверка установки
+python -I -c "import sys,struct,sysconfig; assert sys.implementation.name=='cpython' and (3,10)<=sys.version_info[:2]<=(3,14) and struct.calcsize('P')==8 and not sysconfig.get_config_var('Py_GIL_DISABLED'),'Use standard CPython 3.10-3.14 x64'; import ooz; from importlib.metadata import version; assert version('pyooz')=='0.0.8' and callable(ooz.decompress),'Check pyooz 0.0.8'; print('ZONEPAINT OK',sys.version.split()[0],sys.executable)"
+
+04 · Install pyooz / Установка pyooz
+python -I -m pip install --only-binary=:all: pyooz==0.0.8
+
+04b · Alternative via Python Launcher / Альтернатива через Python Launcher
+EN • If using py instead of python, also replace python with py in 03 and 06. An active virtual environment may receive the installation. Use a fresh PowerShell window.
+RU • При использовании py вместо python замените python на py также в 03 и 06. Чтобы не установить библиотеку в виртуальное окружение, откройте новое окно PowerShell.
+py -I -m pip install --only-binary=:all: pyooz==0.0.8
+
+05 · Automatic detection and installation / Автоматический поиск и установка
+EN • Checks standard locations and PATH. Prefers Python 3.13 in standard locations. Requires pip and internet access.
+RU • Проверяет стандартные папки и PATH. В стандартных папках приоритет у Python 3.13. Нужны pip и интернет.
+$c=@(foreach($v in '313','312','311','314','310'){foreach($d in "$env:LOCALAPPDATA\Programs\Python",$env:ProgramFiles){$f="$d\Python$v\python.exe";if(Test-Path -LiteralPath $f -PathType Leaf){$f}}});$c+=@(Get-Command python.exe -All -ErrorAction SilentlyContinue | Where-Object {$_.Source -notmatch '\\WindowsApps\\'} | ForEach-Object {$_.Source});$p=$null;foreach($f in $c){& $f -I -c "import sys,struct,sysconfig;sys.exit(0 if sys.implementation.name=='cpython' and (3,10)<=sys.version_info[:2]<=(3,14) and struct.calcsize('P')==8 and not sysconfig.get_config_var('Py_GIL_DISABLED') else 1)";if($LASTEXITCODE -eq 0){$p=$f;break}};if(!$p){throw 'Install standard Python 3.13 x64 with pip'};Write-Output "Python: $p"; & $p -I -m pip install --only-binary=:all: pyooz==0.0.8;if($LASTEXITCODE -ne 0){throw 'pip installation failed'};& $p -I -c "import ooz;from importlib.metadata import version;assert version('pyooz')=='0.0.8' and callable(ooz.decompress);print('ZONEPAINT OK')"
+
+06 · Reinstall pyooz / Переустановка pyooz
+python -I -m pip install --force-reinstall --no-cache-dir --only-binary=:all: pyooz==0.0.8
+
+07 · ZonePaint logs / Журналы ZonePaint
+EN • Launch the game first and create a save. Check the timestamps. With Chromatic Fallout 27.1 alone expect original: 210 and Total: 210. NOT FOUND means a missing log. stopped after exiting is normal.
+RU • Сначала запустите игру и сохранитесь. Проверьте даты. Если установлен только Chromatic Fallout 27.1, ожидаются original: 210 и Total: 210. NOT FOUND означает отсутствие журнала. После выхода из игры stopped — норма.
+$d="$env:LOCALAPPDATA\Stalker2\Saved";foreach($n in 'python.log','packs.log','sync-status.txt'){Write-Output "=== ZonePaint-$n ===";$f=Join-Path $d "ZonePaint-$n";if(Test-Path -LiteralPath $f -PathType Leaf){Write-Output "Updated: $((Get-Item -LiteralPath $f).LastWriteTime)";Get-Content -LiteralPath $f -Encoding UTF8}else{Write-Output 'NOT FOUND'}}
+
+08 · Open Saved / Открыть папку Saved
+$d="$env:LOCALAPPDATA\Stalker2\Saved";if(Test-Path -LiteralPath $d -PathType Container){Invoke-Item -LiteralPath $d}else{Write-Output 'Saved folder not found'}
+
+09 · Back up skin choices / Резервная копия расцветок
+EN • Copies ZonePaint-choices.txt to the desktop and compares SHA-256 hashes. This does not back up game saves.
+RU • Копирует ZonePaint-choices.txt на рабочий стол и сверяет SHA-256. Игровые сохранения в копию не входят.
+$f="$env:LOCALAPPDATA\Stalker2\Saved\ZonePaint-choices.txt";if(Test-Path -LiteralPath $f -PathType Leaf){$b=Join-Path ([Environment]::GetFolderPath('Desktop')) ("ZonePaint-Backup-"+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+".txt");[IO.File]::Copy($f,$b,$false);if((Get-FileHash -LiteralPath $f).Hash -eq (Get-FileHash -LiteralPath $b).Hash){Write-Output "Backup created: $b"}}else{Write-Output 'No saved customization found.'}
+
+10 · Create a diagnostic report / Создать диагностический отчёт
+EN • Reproduce the issue first. Review the report on your desktop before sharing. It can contain private paths and equipment IDs. Nothing is uploaded automatically. Include the game, loader and mod versions, weapon, skin and reproduction steps.
+RU • Сначала воспроизведите проблему. Перед отправкой проверьте отчёт на рабочем столе. В нём могут остаться личные пути и идентификаторы оружия. Ничего автоматически не отправляется. Укажите версии игры, загрузчика и модов, оружие, расцветку и шаги для воспроизведения.
+$r=Join-Path ([Environment]::GetFolderPath('Desktop')) ("ZonePaint-Diagnostics-"+(Get-Date -Format 'yyyyMMdd-HHmmss-fff')+".txt");$d="$env:LOCALAPPDATA\Stalker2\Saved";$report=&{$ErrorActionPreference="Continue";"ZONEPAINT DIAGNOSTICS";Get-Date -Format 'yyyy-MM-dd HH:mm:ss';"Windows: $((Get-ItemProperty 'HKLM:\SOFTWARE\Microsoft\Windows NT\CurrentVersion').CurrentBuildNumber)";"64-bit OS: $([Environment]::Is64BitOperatingSystem)";"PowerShell: $($PSVersionTable.PSVersion)";"=== PYTHON ===";if(Get-Command py.exe -ErrorAction SilentlyContinue){py -0p 2>&1 | ForEach-Object {"$_"}};$paths=@(foreach($v in '313','312','311','314','310'){foreach($base in "$env:LOCALAPPDATA\Programs\Python",$env:ProgramFiles){$f="$base\Python$v\python.exe";if(Test-Path -LiteralPath $f -PathType Leaf){$f}}});$paths+=@(Get-Command python.exe -All -ErrorAction SilentlyContinue|ForEach-Object {$_.Source});if(!($paths|Where-Object {$_ -notmatch '\\WindowsApps\\'})){'No Python found in standard folders or PATH'};foreach($p in ($paths|Where-Object {$_ -notmatch '\\WindowsApps\\'}|Sort-Object -Unique)){"Python path: $p";& $p -I -c "import sys,struct;print(sys.version);print('Architecture:',struct.calcsize('P')*8);import importlib.util;from importlib.metadata import version;print('pyooz:',version('pyooz'),'decompress:',callable(__import__('ooz').decompress)) if importlib.util.find_spec('ooz') else print('Missing module: ooz')" 2>&1|ForEach-Object {"$_"}};foreach($n in 'python.log','packs.log','sync-status.txt','inventory.txt'){"=== ZonePaint-$n ===";$f=Join-Path $d "ZonePaint-$n";if(Test-Path -LiteralPath $f -PathType Leaf){"Updated: $((Get-Item -LiteralPath $f).LastWriteTime)";Get-Content -LiteralPath $f -Encoding UTF8 -Tail 40}else{'NOT FOUND'}}};$text=($report|Out-String -Width 400).Replace($env:USERPROFILE,'%USERPROFILE%').Replace($env:USERNAME,'[user]');Set-Content -LiteralPath $r -Value $text -Encoding UTF8 -ErrorAction Stop;Write-Output "Report created: $r"
